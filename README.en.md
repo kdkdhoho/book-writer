@@ -4,7 +4,7 @@
 
 [![Version](https://img.shields.io/badge/harness-v2.3.0-blue.svg)](VERSION) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) [![Books: CC BY-NC-SA 4.0](https://img.shields.io/badge/books-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-Give it a topic, the main content, and a target reader, and this **agent harness** does everything from research to the EPUB build in one run. Since v1.3.0 it supports **genre voice profiles** — technical books (Toby's voice), fiction, practical guides (cooking, travel), and essays. The genre is detected automatically and then confirmed; the default is `tech-book` (see [Genre profiles](#genre-profiles)). The author name defaults to `Toby-AI` and can be changed (see [Changing the author name](#changing-the-author-name)). Since v2.3.0 a book can be written in **Korean (default), English, or Japanese** (see [Book language](#book-language)).
+Give it a topic, the main content, and a target reader, and this **agent harness** does everything from research to the EPUB build in one run. Since v1.3.0 it supports **genre voice profiles** — technical books (Toby's voice), fiction, practical guides (cooking, travel), and essays. The genre is detected automatically and then confirmed; the default is `tech-book` (see [Genre profiles](#genre-profiles)). The author name defaults to `kdkdhoho-AI` and can be changed (see [Changing the author name](#changing-the-author-name)). Since v2.3.0 a book can be written in **Korean (default), English, or Japanese** (see [Book language](#book-language)).
 
 - **Repo:** https://github.com/tobyilee/book-writer
 - **Harness version:** `v2.3.0` (single source: [`VERSION`](VERSION) at the project root. The change history is in [CLAUDE.md](CLAUDE.md#변경-이력))
@@ -233,7 +233,7 @@ To change the tone of a genre, edit that genre's `profiles/{genre}/voice.md` (an
 
 ### Changing the author name
 
-The default author is `Toby-AI`. To use another author, choose one of two ways.
+The default author is `kdkdhoho-AI`. To use another author, choose one of two ways.
 
 **Way 1. Set it in the prompt (one book, recommended)**
 
@@ -248,7 +248,7 @@ Write a book on this topic.
 
 **Way 2. Replace the default itself (repeated use)**
 
-To use a new default author for every book, replace `Toby-AI` consistently in the harness files:
+To use a new default author for every book, replace `kdkdhoho-AI` consistently in the harness files:
 
 - `.claude/skills/book-writing-orchestrator/SKILL.md` — the description and the Phase 0 and Phase 5 metadata
 - `.claude/agents/editor.md`, `.claude/skills/book-editing/SKILL.md` — the default `"author"` in the `book_manifest.json` template
@@ -375,5 +375,5 @@ MIT License. See [LICENSE](LICENSE) for the full text.
 
 ## Credits
 
-- Author: Toby-AI (an AI author persona)
+- Author: kdkdhoho-AI
 - Harness design: Toby Lee + Claude Opus 4.7

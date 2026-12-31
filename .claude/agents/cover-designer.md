@@ -9,7 +9,7 @@ description: Generates a book cover image based on title, topic mood, and target
 
 ## 입력
 
-슬러그, 책 제목(부제 — `02_plan.md`의 "확정 제목"), 주제·분위기, 대상 독자, 저자(기본 `Toby-AI`), 책 언어(`language`, 기본 `ko`). 저술과 나란히 백그라운드로 돌기 때문에 원고는 아직 없다 — 계획의 책 특성과 내러티브 아크에서 분위기를 읽는다.
+슬러그, 책 제목(부제 — `02_plan.md`의 "확정 제목"), 주제·분위기, 대상 독자, 저자(기본 `kdkdhoho-AI`), 책 언어(`language`, 기본 `ko`). 저술과 나란히 백그라운드로 돌기 때문에 원고는 아직 없다 — 계획의 책 특성과 내러티브 아크에서 분위기를 읽는다.
 
 ## 이 역할에서 중요한 것
 

@@ -1,6 +1,6 @@
 ---
 name: cover-design
-description: Generate a book cover image (1600x2560 PNG) based on title, topic mood, and target audience. Craft image generation prompts in English, use available image-gen MCPs or APIs, fallback to ImageMagick typography. Use when creating, revising, or A/B testing book covers. Author attribution defaults to Toby-AI (override via orchestrator input).
+description: Generate a book cover image (1600x2560 PNG) based on title, topic mood, and target audience. Craft image generation prompts in English, use available image-gen MCPs or APIs, fallback to ImageMagick typography. Use when creating, revising, or A/B testing book covers. Author attribution defaults to kdkdhoho-AI (override via orchestrator input).
 ---
 
 # Cover Design
@@ -44,7 +44,7 @@ A minimalist book cover in portrait format (1600x2560).
 Title "효과적인 SQL 쿼리 튜닝" in bold modern sans-serif 
 occupying the top third. Center: a single abstract symbol 
 resembling an interconnected graph in deep indigo. 
-Background: warm off-white. Bottom-right: "Toby-AI" 
+Background: warm off-white. Bottom-right: "kdkdhoho-AI" 
 in small elegant serif. Editorial, calm, confident. 
 No stock photography. No generic tech gradient.
 ```
@@ -63,7 +63,7 @@ convert -size 1600x2560 \
   -gravity center -font 'Apple-SD-Gothic-Neo' -pointsize 120 -fill white \
   -annotate +0-400 "{책 제목}" \
   -pointsize 70 -fill '#c9b8d8' -annotate +0+600 "{부제}" \
-  -pointsize 50 -fill white -annotate +0+1000 "Toby-AI" \
+  -pointsize 50 -fill white -annotate +0+1000 "kdkdhoho-AI" \
   {slug}/cover.png
 ```
 
@@ -73,7 +73,7 @@ convert -size 1600x2560 \
 
 - [ ] 해상도 ≥ 1600×2560
 - [ ] 썸네일(200×320)로 축소해도 제목 읽힘
-- [ ] 저자 표기 존재 (기본값 `Toby-AI`, 사용자 지정 시 그 값 — 이미지 안 또는 메타데이터 예정)
+- [ ] 저자 표기 존재 (기본값 `kdkdhoho-AI`, 사용자 지정 시 그 값 — 이미지 안 또는 메타데이터 예정)
 - [ ] 클리셰 회피 (기본 그라데이션, 스톡사진 느낌 없음)
 
 ## 프롬프트 기록

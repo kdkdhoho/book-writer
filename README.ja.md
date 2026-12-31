@@ -4,7 +4,7 @@
 
 [![Version](https://img.shields.io/badge/harness-v2.3.0-blue.svg)](VERSION) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) [![Books: CC BY-NC-SA 4.0](https://img.shields.io/badge/books-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-テーマ、主な内容、対象読者を渡すだけで、リサーチから EPUB のビルドまでを一度に実行する**エージェントハーネス**である。v1.3.0 から**ジャンル別の文体プロファイル**に対応している — 技術書(Toby の文体)・小説・実用書(料理/旅行)・エッセイ。ジャンルは自動で判定してから確認し、既定値は `tech-book` である(下の[ジャンルプロファイル](#ジャンルプロファイル)を参照)。著者名は既定値の `Toby-AI` から好きな値に変えられる(下の[著者名の変更](#著者名の変更)を参照)。v2.3.0 から本を**韓国語(既定)・英語・日本語**で書ける(下の[本の言語](#本の言語)を参照)。
+テーマ、主な内容、対象読者を渡すだけで、リサーチから EPUB のビルドまでを一度に実行する**エージェントハーネス**である。v1.3.0 から**ジャンル別の文体プロファイル**に対応している — 技術書(Toby の文体)・小説・実用書(料理/旅行)・エッセイ。ジャンルは自動で判定してから確認し、既定値は `tech-book` である(下の[ジャンルプロファイル](#ジャンルプロファイル)を参照)。著者名は既定値の `kdkdhoho-AI` から好きな値に変えられる(下の[著者名の変更](#著者名の変更)を参照)。v2.3.0 から本を**韓国語(既定)・英語・日本語**で書ける(下の[本の言語](#本の言語)を参照)。
 
 - **Repo:** https://github.com/tobyilee/book-writer
 - **ハーネスのバージョン:** `v2.3.0`(単一の出所: プロジェクトルートの [`VERSION`](VERSION)。変更履歴は [CLAUDE.md](CLAUDE.md#변경-이력) を参照)
@@ -233,7 +233,7 @@ v1.3.0 から、文体・構造・検査基準はジャンル別のプロファ�
 
 ### 著者名の変更
 
-著者の既定値は `Toby-AI` である。ほかの著者で書きたいなら、二つの方法のどちらかを選ぶ。
+著者の既定値は `kdkdhoho-AI` である。ほかの著者で書きたいなら、二つの方法のどちらかを選ぶ。
 
 **方法 1. プロンプトで指定する(一回限り、推奨)**
 
@@ -248,7 +248,7 @@ v1.3.0 から、文体・構造・検査基準はジャンル別のプロファ�
 
 **方法 2. 既定値そのものを置き換える(繰り返し使う場合)**
 
-すべての本で新しい既定の著者を使うには、ハーネスのファイルにある `Toby-AI` を一貫して置き換える:
+すべての本で新しい既定の著者を使うには、ハーネスのファイルにある `kdkdhoho-AI` を一貫して置き換える:
 
 - `.claude/skills/book-writing-orchestrator/SKILL.md` — description と Phase 0・Phase 5 のメタデータ
 - `.claude/agents/editor.md`、`.claude/skills/book-editing/SKILL.md` — `book_manifest.json` テンプレートの `"author"` の既定値
@@ -375,5 +375,5 @@ MIT License。全文は [LICENSE](LICENSE) を参照。
 
 ## クレジット
 
-- 著者: Toby-AI(AI の著者ペルソナ)
+- 著者: kdkdhoho-AI
 - ハーネスの設計: Toby Lee + Claude Opus 4.7

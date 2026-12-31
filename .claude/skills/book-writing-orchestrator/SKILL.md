@@ -1,6 +1,6 @@
 ---
 name: book-writing-orchestrator
-description: Orchestrate a full book-writing workflow from topic to finished EPUB with cover image. Use when the user asks to "write a book", "draft a book", "author a book", "책 쓰기", "책 저술해줘", "책 만들어줘", "전자책 만들어줘", "EPUB 생성", provides a topic/audience/outline and asks to turn it into a book, or says "~에 대한 책을 써줘". Also triggers on follow-ups like "다시 저술", "계획 수정", "챕터 다시 써줘", "표지 바꿔", "책 업데이트", "특정 챕터 보완", "이전 책 개선", "리서치만 다시". Coordinates research, planning, chapter writing in the active genre voice (auto-detected; defaults to tech-book = Toby's style), fact/continuity checks, editing, cover design, and EPUB assembly. Author defaults to Toby-AI (overridable via user prompt — include "저자: {이름}"). Book language defaults to Korean (overridable — include "언어: en" or "언어: ja", or say it in the request, e.g. "write the book in Japanese").
+description: Orchestrate a full book-writing workflow from topic to finished EPUB with cover image. Use when the user asks to "write a book", "draft a book", "author a book", "책 쓰기", "책 저술해줘", "책 만들어줘", "전자책 만들어줘", "EPUB 생성", provides a topic/audience/outline and asks to turn it into a book, or says "~에 대한 책을 써줘". Also triggers on follow-ups like "다시 저술", "계획 수정", "챕터 다시 써줘", "표지 바꿔", "책 업데이트", "특정 챕터 보완", "이전 책 개선", "리서치만 다시". Coordinates research, planning, chapter writing in the active genre voice (auto-detected; defaults to tech-book = Toby's style), fact/continuity checks, editing, cover design, and EPUB assembly. Author defaults to kdkdhoho-AI (overridable via user prompt — include "저자: {이름}"). Book language defaults to Korean (overridable — include "언어: en" or "언어: ja", or say it in the request, e.g. "write the book in Japanese").
 ---
 
 # Book Writing Orchestrator
@@ -31,7 +31,7 @@ description: Orchestrate a full book-writing workflow from topic to finished EPU
 
 ## Phase 0: 컨텍스트 확인
 
-1. 사용자 입력에서 주제·주요 내용·대상 독자를 뽑는다. 하나라도 불명확하면 `AskUserQuestion`으로 짧게 묻는다. `저자: {이름}`이 있으면 그 값, 없으면 `Toby-AI`. `라이선스: {값}`이 있으면 그 값, 없으면 매니페스트 `license`를 비워 빌드 스크립트 기본값(`CC BY-NC-SA 4.0`)을 쓴다.
+1. 사용자 입력에서 주제·주요 내용·대상 독자를 뽑는다. 하나라도 불명확하면 `AskUserQuestion`으로 짧게 묻는다. `저자: {이름}`이 있으면 그 값, 없으면 `kdkdhoho-AI`. `라이선스: {값}`이 있으면 그 값, 없으면 매니페스트 `license`를 비워 빌드 스크립트 기본값(`CC BY-NC-SA 4.0`)을 쓴다.
 2. 장르를 정한다. `장르: {값}`이 있으면 그대로 쓴다. 없으면 `profiles/_registry.md`의 감지 규칙으로 추정하고, 신호가 분명하면 알리고 진행하며, 애매하면 `AskUserQuestion`으로 추정값을 첫 옵션으로 제시해 확인받는다.
 3. 책 언어를 정한다. 입력 형태는 둘이다 — (가) 설정 줄 `언어: {값}`(`Language:`·`言語:`로 써도 같다. 값은 `ko`·`en`·`ja`, "영어"·"English"·"日本語"처럼 이름으로 써도 코드로 옮긴다), (나) 요청 문장 안의 명시적 지정("영어로 써줘", "write the book in Japanese"). 둘 중 하나가 있으면 그 언어로 정하고 알린다. 둘이 다르면 설정 줄을 따른다. 둘 다 없으면 묻지 않고 `ko` — 프롬프트를 영어·일본어로 썼다는 것만으로는 책 언어를 바꾸지 않는다. `ko`가 아니면 이후 독자에게 보이는 글을 쓰는 모든 에이전트(planner·chapter-writer·editor·fact-checker·continuity-keeper·manuscript-reviewer·style-guardian·epub-builder·cover-designer)의 브리프에 `language`와 읽을 파일 `profiles/_languages.md`(장 헤딩·부속 헤딩·콜로폰 라벨·작업 마커·분량 단위)를 넣는다. `ko`면 지금까지와 같다. 지원하지 않는 언어를 요청하면 세 언어 중에서 고르게 묻는다.
 4. 위임 모드를 정한다. `모드: 학습`이나 "이 주제를 공부하려고" 같은 명확한 학습 신호가 있으면 `learning`, 없으면 묻지 않고 `production`. 어차피 질문할 일이 있으면 거기에 함께 묻는다 (`docs/learning-loop.md`).
@@ -41,6 +41,7 @@ description: Orchestrate a full book-writing workflow from topic to finished EPU
    ```
 6. 사용자가 1차 자료(보고서·강의 자료·문서·영상 자막 등)를 줬으면 `{slug}/research/primary/`에 저장한다. 리서처에게는 "이 자료는 다시 수집하지 말고, 자료가 비워 둔 곳과 발행 뒤 바뀐 사실을 채워라"로 브리프한다. 1차 자료는 fact-checker의 대조 근거로도 쓰인다.
 7. 제목 후보와 슬러그를 만든다 (예: `AI 시대의 개발자 철학` → `ai-developer-philosophy`). `{slug}/`가 없으면 새 실행, 있고 부분 수정 요청이면 재실행 매트릭스를 따르고, 있는데 완전히 새 입력이면 기존 폴더를 `{slug}_prev-{timestamp}/`로 옮긴 뒤 새로 시작한다. 슬러그는 책 언어와 상관없이 영문 소문자와 하이픈으로 만든다. 재실행에서는 `book_manifest.json`의 `genre`·`language`·`delegation_mode`를 그대로 쓴다.
+8. 저자 프로필(`author/profile.md`)을 읽는다. 책의 "나"는 이 사람이다. 책에 필요한 저자의 경험·관점이 비어 있으면 묻고 답을 그 파일에 기록한다. planner·writer·fact-checker·editor·manuscript-reviewer·epub-builder 브리프에 이 경로를 넣고, 파일에 없는 저자의 경력·일화·의견은 쓰지 말라고 적는다.
 
 ## Phase 1: 리서치
 
@@ -104,7 +105,7 @@ description: Orchestrate a full book-writing workflow from topic to finished EPU
 
 `epub-builder`를 호출한다. 표지는 Phase 4에서 띄운 `cover-designer`가 이미 만들었을 것이다 — 아직 끝나지 않았으면 epub-builder가 매니페스트·콜로폰 정합성 확인과 책 소개 초안처럼 표지와 무관한 일을 먼저 하고, `cover.png`가 생긴 뒤 빌드한다. cover-designer가 반환한 표지 대체 텍스트가 있으면 epub-builder 브리프에 넣는다(매니페스트 `cover_alt`에 기록된다). 산출물은 프로젝트 루트의 `{책-제목}-v{version}.epub`과 같은 stem의 책 소개 `{책-제목}-v{version}.md`. 책 소개도 책 언어로 쓴다.
 
-EPUB 메타데이터: 저자(기본 `Toby-AI`), Phase 2에서 확정된 제목, 버전(첫 실행 `1.0.0`, 재실행 시 증가), 언어(Phase 0에서 정한 `language`, 기본 `ko`), 라이선스(기본 `CC BY-NC-SA 4.0`), `genre`, `harness_version`. epub-builder가 mermaid 미렌더나 epubcheck 문제를 보고하면 그대로 사용자에게 전한다.
+EPUB 메타데이터: 저자(기본 `kdkdhoho-AI`), Phase 2에서 확정된 제목, 버전(첫 실행 `1.0.0`, 재실행 시 증가), 언어(Phase 0에서 정한 `language`, 기본 `ko`), 라이선스(기본 `CC BY-NC-SA 4.0`), `genre`, `harness_version`. epub-builder가 mermaid 미렌더나 epubcheck 문제를 보고하면 그대로 사용자에게 전한다.
 
 ## 완료 보고
 
