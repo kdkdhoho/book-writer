@@ -375,5 +375,5 @@ MIT License。全文は [LICENSE](LICENSE) を参照。
 
 ## クレジット
 
-- 著者: kdkdhoho-AI
+- 著者: kdkdhoho-AI(AI の著者ペルソナ)
 - ハーネスの設計: Toby Lee + Claude Opus 4.7

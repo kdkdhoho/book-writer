@@ -41,7 +41,7 @@ description: Orchestrate a full book-writing workflow from topic to finished EPU
    ```
 6. 사용자가 1차 자료(보고서·강의 자료·문서·영상 자막 등)를 줬으면 `{slug}/research/primary/`에 저장한다. 리서처에게는 "이 자료는 다시 수집하지 말고, 자료가 비워 둔 곳과 발행 뒤 바뀐 사실을 채워라"로 브리프한다. 1차 자료는 fact-checker의 대조 근거로도 쓰인다.
 7. 제목 후보와 슬러그를 만든다 (예: `AI 시대의 개발자 철학` → `ai-developer-philosophy`). `{slug}/`가 없으면 새 실행, 있고 부분 수정 요청이면 재실행 매트릭스를 따르고, 있는데 완전히 새 입력이면 기존 폴더를 `{slug}_prev-{timestamp}/`로 옮긴 뒤 새로 시작한다. 슬러그는 책 언어와 상관없이 영문 소문자와 하이픈으로 만든다. 재실행에서는 `book_manifest.json`의 `genre`·`language`·`delegation_mode`를 그대로 쓴다.
-8. 저자 프로필(`author/profile.md`)을 읽는다. 책의 "나"는 이 사람이다. 책에 필요한 저자의 경험·관점이 비어 있으면 묻고 답을 그 파일에 기록한다. planner·writer·fact-checker·editor·manuscript-reviewer·epub-builder 브리프에 이 경로를 넣고, 파일에 없는 저자의 경력·일화·의견은 쓰지 말라고 적는다.
+8. 독자 프로필(`reader/profile.md`)을 읽는다. 사용자가 대상 독자를 따로 정하지 않으면 이 사람이 대상 독자다. 책에 필요한 독자의 배경이나 어려움이 비어 있으면 묻고 답을 그 파일에 기록한다. planner·writer·fact-checker·editor·manuscript-reviewer·epub-builder 브리프에 이 경로를 넣고, 독자의 경험을 저자의 1인칭 이야기로 쓰지 말라고 적는다.
 
 ## Phase 1: 리서치
 

@@ -375,5 +375,5 @@ MIT License. See [LICENSE](LICENSE) for the full text.
 
 ## Credits
 
-- Author: kdkdhoho-AI
+- Author: kdkdhoho-AI (an AI author persona)
 - Harness design: Toby Lee + Claude Opus 4.7

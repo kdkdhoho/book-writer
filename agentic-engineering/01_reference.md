@@ -1,6 +1,6 @@
 # Agentic Engineering 레퍼런스
 
-- 합성일: 2026-12-31. 근거: `research/web.md`, `research/papers.md`, `research/community.md`, `author/profile.md`
+- 합성일: 2026-12-31. 근거: `research/web.md`, `research/papers.md`, `research/community.md`, `reader/profile.md`
 - 책의 방향: 독자는 규칙 문서, Skill, Hook을 AI로 만들어 써 봤지만 원리를 모른다. 기초부터 설명한다. **평가와 검증이 가장 비중 있는 축**이다.
 - 중심 질문: **"AI와 만든 결과를 나는 설명할 수 있는가?"** 결과가 맞는지 확인하는 검증과, 만든 사람이 이해했는지 확인하는 일을 구분한다.
 
@@ -13,7 +13,7 @@
 | W숫자 | 웹(공식 문서, 기업·개인 블로그) | web.md의 "자료 숫자" |
 | P숫자 | 논문. P11, P12는 심사 없는 기관 보고 | papers.md의 "논문/자료 숫자" |
 | C, HN 번호 | 커뮤니티 의견. HN 링크는 `https://news.ycombinator.com/item?id=번호` | community.md |
-| A숫자 | 저자 자료 | author/profile.md |
+| A숫자 | 독자 자료 | reader/profile.md |
 
 web.md에서 그대로 옮긴 절 안의 "자료 N"은 W N과 같다. papers.md의 "논문 N"과 번호가 겹치니 섞지 않는다.
 
@@ -49,7 +49,7 @@ web.md에서 그대로 옮긴 절 안의 "자료 N"은 W N과 같다. papers.md�
 2. **이름이 비슷한 17%가 둘 더 있다.** Claude Code auto mode가 선을 넘은 행동을 놓치는 비율 17%(W15)는 다른 수치이고 그대로 쓴다. P43의 17%는 고등학교 수학이며 사용 금지다.
 3. **검증 Hook이 거짓 완료 보고를 줄이는지는 현재 알 수 없다.** "훅을 걸면 해결된다"고도 "훅은 효과가 없다"고도 쓰지 않는다(4절 논쟁 C).
 4. "Karpathy가 agentic engineering을 만들었다"고 쓰지 않는다. 2025년 용례가 이미 있다.
-5. 저자가 AI 코드 때문에 장애나 사고를 겪었다고 쓰지 않는다. 저자의 연차와 회사도 쓰지 않는다.
+5. 독자가 AI 코드 때문에 장애나 사고를 겪었다고 쓰지 않는다. 독자의 연차와 회사도 쓰지 않는다.
 
 ## 1. 개념과 정의
 
@@ -431,7 +431,7 @@ W11 Demystifying evals for AI agents(2026-01-09) [원문] — **평가 장의 �
 - C mrothroc(HN 49468710, 2026-08-27) [원문]: "So you're reviewing a tsunami of pretty good code, which means you get review fatigue and the whole thing just becomes theater." C ZivenChang(HN 48331917, 2026-05-30) [원문]: "We’re seeing much higher PR volume from AI-generated code, but review time hasn’t improved, so PR review has become the main bottleneck instead of coding."
 - **결과가 맞는 것과 내가 이해한 것은 다르다.** W34 Willison(2026) [원문]: 동작을 놓치면 인지 부채가 쌓이고, 갚는 방법은 이해하는 것이다. 코드를 짚는 설명서를 에이전트에게 만들게 하되, 코드는 옮겨 적지 말고 명령으로 뽑게 해 지어내기를 막는다.
   > "When we lose track of how code written by our agents works we take on cognitive debt."
-- C plastic041(HN 50160436, 2026-10-20) [원문]: "How would you answer when reviewer asks why did you use this very algorithm?" / "My point is that this is less a matter of quality and more a matter of responsibility." 저자의 경험(A1)과 바로 겹친다.
+- C plastic041(HN 50160436, 2026-10-20) [원문]: "How would you answer when reviewer asks why did you use this very algorithm?" / "My point is that this is less a matter of quality and more a matter of responsibility." 독자의 경험(A1)과 바로 겹친다.
 - W18 [원문]: `/code-review`는 대화를 본 적 없는 새 서브에이전트가 diff를 본다(`REVIEW.md` 기준은 v2.1.333 이상). "A review with no findings doesn't mean your code is error-free or secure." W9 [원문]: "A reviewer that's asked to find problems will always find *something*."
 - `/goal`은 매 턴 뒤 별도 모델이 조건 충족을 판정한다. **판정 모델은 명령을 실행하지 않고 대화에 드러난 것만 본다**(W18). 테스트 출력이 대화에 남게 해야 한다.
 
@@ -465,27 +465,27 @@ W11 Demystifying evals for AI agents(2026-01-09) [원문] — **평가 장의 �
 
 ## 3. 대표 사례
 
-### 3.1 저자 자료 (author/profile.md)
+### 3.1 독자 자료 (reader/profile.md)
 
-아래는 저자가 직접 말했거나 허락한 것이다. **적힌 만큼만 쓰고 세부를 덧붙이지 않는다.**
+아래는 독자가 직접 말했거나 허락한 것이다. **적힌 만큼만 쓰고 세부를 덧붙이지 않는다.**
 
-**A1. 저자가 직접 말한 경험**
+**A1. 독자가 직접 말한 경험**
 - 백엔드 개발자다. Claude와 Claude Code로 실제 사람들이 쓰는 앱 서비스를 기획, 디자인, 개발, 운영까지 해봤다. 다만 체계를 갖추지는 못했다.
 - 앱의 개발 체계(규칙 문서, Skill, Hook 등)도 기초 없이 AI로 만들었다. Agentic Engineering이 정확히 무엇인지 모르는 상태에서 책을 시작했다.
 - 기획을 진행하거나 명세서를 쓸 때 스스로 충분히 이해하지 못한 채로 일이 진행된 적이 있다. 나중에 "왜 그렇게 했는지?"라는 질문을 받았을 때 그 자리에서 바로 답하지 못했다.
 - 그 외에 기술적으로 크게 문제가 된 적은 없었다.
-- 모르는 것: 앱 본체와 서버의 기술 스택, 저자가 맡은 범위, 질문을 누가 어떤 자리에서 했는지. 지어내지 않고 필요하면 묻는다.
+- 모르는 것: 멘토가 구체적으로 어떤 결정에 대해 물었는지. 지어내지 않는다. 맡은 역할과 질문받은 상황(주로 멘토링)은 reader/profile.md에 있다.
 
-**A2~A5. 허락받은 사례.** "우리 팀"으로 쓴다. 저자가 혼자 설계하거나 구현했다고 쓰지 않는다. 팀원 이름, 이슈 번호, 프롬프트 원문, 인프라 정보는 쓰지 않는다.
+**A2~A5. 허락받은 사례.** 이름을 밝히지 않은 "한 앱을 만드는 팀"의 3인칭 실제 사례로 쓴다. 저자의 1인칭 경험으로 쓰지 않는다. 팀원 이름, 앱 이름, 이슈 번호, 프롬프트 원문, 인프라 정보는 쓰지 않는다.
 
 - **A2. 거짓말한 검사기.** 규칙 문서가 가리키는 경로가 실제로 있는지 확인하는 셸 스크립트를 만들었다. 그런데 `grep -q`가 먼저 끝나면 파이프 앞의 `tee`가 SIGPIPE로 죽고, `pipefail` 때문에 실패가 통과로 바뀌었다. 결과를 변수에 받아 판정하도록 고쳤다.
 - **A3. 규칙 문서 다이어트.** 에이전트 규칙의 원본을 `AGENTS.md`로 모으고 `CLAUDE.md`는 그것을 불러오게 했다. 917줄짜리 코드 컨벤션 문서를 없애고 아직 쓰는 내용만 옮겼다. 금방 낡는 상태 문장과 도구가 이미 막는 규칙은 지웠고, 여러 단계 절차는 Skill로 뺐다. 주석 금지는 린트가, 시크릿 커밋은 gitleaks가, 직접 고치면 안 되는 문서는 Hook이 막는다. 문서의 경로와 크기, Claude와 Codex의 Hook 설정이 같은지는 CI가 검사한다.
 - **A4. 역할을 나눈 AI 편집.** 사용자의 편집 요청을 AI가 계획으로 바꾸고, 다른 AI 호출이 그 계획이 요청의 뜻과 맞는지만 검토한다. 값의 범위와 실행 가능 여부는 코드가 검사한다. 검토하는 쪽은 확실하지 않으면 통과시키도록 했다.
 - **A5. AI 심사단의 합격선.** AI 페르소나 20명 중 11명 이상이 좋아하면 통과라는 기준을 검토했다. 조사 결과 그 숫자를 절대 기준으로 쓸 근거를 찾지 못했다. 같은 모델로 만든 20명은 독립된 20표가 아니라고 보고, 후보끼리의 상대 비교로 고르고 합격선은 정답 평가셋이 쌓이면 다시 정하자는 권고를 냈다. (권고가 제품에 반영됐는지는 확인하지 않았다)
 
-외부 자료와 잇는 곳(합성자 해석. 저자의 말로 쓰지 않는다)
+외부 자료와 잇는 곳(합성자 해석. 독자의 말로 쓰지 않는다)
 
-| 저자 사례 | 이을 자료 | 주의 |
+| 독자 사례 | 이을 자료 | 주의 |
 |---|---|---|
 | A1 "왜?"에 답하지 못함 | W27, W34, W36, P41, HN 50160436 | 질문한 사람과 자리를 지어내지 않는다 |
 | A2 거짓말한 검사기 | 아래 "파이프가 가린 실패", P5 재현 연구 | **기제가 다르다.** 카카오페이와 Akça는 `tail`의 종료 코드가 앞 명령의 실패를 가린 경우다. A2는 `pipefail`이 켜진 상태에서 SIGPIPE가 판정을 뒤집은 경우다. "pipefail을 켜면 해결"이라고 쓰지 않는다 |
@@ -1118,6 +1118,6 @@ HN 댓글과 글(본문에 옮긴 것. 링크는 `https://news.ycombinator.com/i
 - JinHyuk Sung — 2026-07-24, claude-opus-4-8 — [원문]
 - HN 댓글 — 2024-07-22 ~ 2026-12-26, 각 항목에 날짜 표기 — [원문] 또는 [원문·2차]
 
-### 저자 자료
+### 독자 자료
 
-- author/profile.md — 2026-12-31 답변과 허락 — 공개 저장소 사실도 같은 날 확인
+- reader/profile.md — 2026-12-31 답변과 허락 — 공개 저장소 사실도 같은 날 확인
