@@ -1,0 +1,1 @@
+package com.example.returndesk.refund; import java.util.*; public class InMemoryRefundRepository implements RefundRepository { private final Map<String, Refund> m = new HashMap<>(); public boolean existsByOrderId(String id) { return m.containsKey(id); } public void save(Refund r) { m.put(r.orderId(), r); } public int count() { return m.size(); } }

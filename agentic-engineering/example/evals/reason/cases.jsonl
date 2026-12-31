@@ -1,0 +1,5 @@
+{"id":"reason-001","text":"생각보다 색이 어두워서 반품할게요","expected":"CHANGE_OF_MIND"}
+{"id":"reason-002","text":"지퍼가 처음부터 안 올라가요","expected":"DEFECTIVE"}
+{"id":"reason-003","text":"검정을 시켰는데 흰색이 왔습니다","expected":"WRONG_ITEM"}
+{"id":"reason-004","text":"선물 날짜가 지나서 도착했어요. 필요 없어졌습니다","expected":"LATE_DELIVERY"}
+{"id":"reason-005","text":"반품요","expected":"UNKNOWN"}
