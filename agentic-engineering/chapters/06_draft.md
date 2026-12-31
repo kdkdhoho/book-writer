@@ -127,8 +127,8 @@ return new RefundQuote(order.paidAmount() - RETURN_SHIPPING_FEE, RETURN_SHIPPING
 ```java
 @Test
 void lastDayIsAccepted() {
-    RefundQuote quote = policy.quote(order(30_000),
-            ReturnReason.CHANGE_OF_MIND, LocalDate.of(2026, 12, 8));
+    RefundQuote quote = policy.quote(
+            order, ReturnReason.CHANGE_OF_MIND, LocalDate.of(2026, 12, 8));
 
     assertEquals(new RefundQuote(27_000, 3_000), quote);
 }
@@ -149,7 +149,7 @@ if (requestedOn.isAfter(order.deliveredOn().plusDays(CHANGE_OF_MIND_DAYS))) {
 }
 ```
 
-실패를 먼저 본 까닭은 무엇일까? Simon Willison은 이 단계를 건너뛰면 처음부터 통과하는 테스트, 그러니까 새 구현을 전혀 건드리지 않는 테스트를 만들 위험이 있다고 말한다. 검사기를 일부러 실패시켜 본 것과 같은 이유다. 빨간불을 본 적 없는 테스트는 무엇을 지키는지 알 수 없다.
+실패를 먼저 본 까닭은 무엇일까? 4장에서 Simon Willison의 조언으로 소개했듯이, 고치기 전부터 통과하는 테스트라면 우리가 고친 것을 확인해 주지 못하기 때문이다. 검사기를 일부러 실패시켜 본 것과 같은 이유다. 빨간불을 본 적 없는 테스트는 무엇을 지키는지 알 수 없다.
 
 에이전트와 일할 때는 이 순서가 자주 어긋난다. 코드와 테스트가 한 번에 나와서 실패를 볼 틈이 없기 때문이다. 이럴 때는 거꾸로 해 보자. 고친 줄을 옛 코드로 되돌리고 테스트를 돌린다. `isAfter`를 원래 조건으로 되돌리자 네 테스트 가운데 `lastDayIsAccepted` 하나만 실패했다. 이제 이 테스트가 그 줄을 지키고 있다고 말할 수 있다. 확인했으면 고친 코드로 돌려놓는 것도 잊지 말자.
 
@@ -176,8 +176,11 @@ if (requestedOn.isAfter(order.deliveredOn().plusDays(CHANGE_OF_MIND_DAYS))) {
 ```java
 @Test
 void feeNeverExceedsPaidAmount() {
-    RefundQuote quote = policy.quote(order(2_000),
-            ReturnReason.CHANGE_OF_MIND, LocalDate.of(2026, 12, 4));
+    Order socks = new Order(
+            "ORD-1002", 2_000, OrderStatus.DELIVERED, LocalDate.of(2026, 12, 1));
+
+    RefundQuote quote = policy.quote(
+            socks, ReturnReason.CHANGE_OF_MIND, LocalDate.of(2026, 12, 4));
 
     assertEquals(new RefundQuote(0, 2_000), quote);
 }
@@ -290,21 +293,9 @@ exit 0
 
 연구 기관 METR이 2026년 3월에 낸 보고서가 이 질문을 다루었다. 널리 쓰이는 파이썬 오픈소스 세 곳의 현직 메인테이너 네 명에게 AI가 만든 PR 296개를 작성자를 가린 채 검토하게 했다. 자동 채점을 통과한 PR 가운데 약 절반은 병합되지 않았을 것이라는 결과가 나왔다. 놀라운 수치이지만 함께 읽어야 할 숫자가 있다. 실제로 병합되었던 사람의 PR 47개를 같은 방식으로 다시 심사하자, 그것도 약 68%만 병합 판정을 받았다. 사람의 코드도 셋 중 하나는 떨어지는 잣대였다는 말이다. 리뷰를 받고 고칠 기회도 주지 않았으므로 저자들은 능력의 한계로 읽지 말라고 적었다. 그 기준선을 감안해도 테스트 통과와 병합할 만한 코드 사이에는 거리가 남는다. 테스트는 우리가 물어본 것에만 답한다.
 
-그렇다면 물어보지 않은 것은 누가 보나? 먼저 떠오르는 방법은 코드를 쓴 적 없는 다른 에이전트에게 맡기는 것이다. 만든 세션은 자기가 왜 그렇게 했는지에 대한 설명으로 컨텍스트가 가득 차 있다. 서브에이전트는 새 창에서 시작하므로 그 설명에 끌려가지 않는다. `return-desk`에는 읽기 도구만 가진 `change-reviewer`를 두자.
+그렇다면 물어보지 않은 것은 누가 보나? 먼저 떠오르는 방법은 코드를 쓴 적 없는 다른 에이전트에게 맡기는 것이다. 만든 세션은 자기가 왜 그렇게 했는지에 대한 설명으로 컨텍스트가 가득 차 있다. 서브에이전트는 새 창에서 시작하므로 그 설명에 끌려가지 않는다. 5장에서 `return-desk`에 둔 `change-reviewer`가 이 일을 맡는다. 읽고 찾는 도구만 가지고, 넘겨받은 파일을 스펙과 대조해 규칙 위반과 테스트의 빈틈을 지적하는 리뷰어다.
 
-```markdown
----
-name: change-reviewer
-description: 변경을 스펙과 대조해 검토한다
-tools: Read, Glob, Grep
----
-
-넘겨받은 파일을 docs/specs/refund.md와 대조한다.
-규칙 위반과 테스트의 빈틈만 지적한다. 규칙 번호와 파일의 줄을 근거로 적는다.
-근거가 없으면 지적하지 않는다.
-```
-
-`Bash`가 없어서 스스로 변경 내역을 뽑지 못하므로, 부르는 쪽이 검토할 파일을 알려 주어야 한다. 마지막 문장을 넣은 데는 이유가 있다. Anthropic의 Claude Code 모범 사례 문서는 문제를 찾으라고 시킨 리뷰어는 언제나 무언가를 찾아낸다고 경고한다. 근거를 요구하지 않으면 취향에 가까운 지적까지 고치느라 시간을 쓰게 된다.
+이 리뷰어의 지시에는 "근거가 없으면 지적하지 않는다"는 문장이 있다. 넣은 데는 이유가 있다. Anthropic의 Claude Code 모범 사례 문서는 문제를 찾으라고 시킨 리뷰어는 언제나 무언가를 찾아낸다고 경고한다. 근거를 요구하지 않으면 취향에 가까운 지적까지 고치느라 시간을 쓰게 된다.
 
 이 리뷰어는 앞의 결함 두 개를 찾아낼까? 결함이 남아 있는 처음 코드와 테스트 두 건, R6이 없던 스펙을 주고 돌려 보았다. 2026년 12월, 모델은 `sonnet`(그날의 별칭), 딱 한 번이다.
 
