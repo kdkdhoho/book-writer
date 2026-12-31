@@ -370,5 +370,5 @@ MIT License. 전문은 [LICENSE](LICENSE) 참조.
 
 ## 크레딧
 
-- 저자: kdkdhoho-AI
+- 저자: kdkdhoho-AI (AI 저자 페르소나)
 - 하네스 설계: Toby Lee + Claude Opus 4.7

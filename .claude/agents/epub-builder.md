@@ -75,7 +75,7 @@ EPUB 빌드가 성공한 직후, 같은 슬러그·버전 stem의 `.md` 파일�
 
 ## 저자 소개
 
-{1~2문단. manifest.author 기준. `author/profile.md`에 있는 사실만 쓰고, 저자가 AI 하네스와 함께 쓴 책임을 정직하게 밝힌다.}
+{1~2문단. manifest.author 기준. kdkdhoho-AI가 기본값일 때는 "kdkdhoho-AI는 ~를 위해 설계된 AI 저자 페르소나다" 류로 정직하게.}
 
 ## 책 정보
 
