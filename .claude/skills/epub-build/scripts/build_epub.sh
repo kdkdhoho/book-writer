@@ -253,6 +253,15 @@ def repl(m):
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     finally:
         os.unlink(tfname)
+    # mmdc writes width="100%" and no height, so readers stretch a small diagram
+    # to the full column (several screens tall). Give it its natural size.
+    svg = open(out, encoding="utf-8").read()
+    root = re.match(r"[^<]*<svg\b[^>]*>", svg)
+    box = root and re.search(r'viewBox="\S+ \S+ (\S+) (\S+)"', root.group(0))
+    if box and 'width="100%"' in root.group(0):
+        head = root.group(0).replace(
+            'width="100%"', 'width="%s" height="%s"' % box.groups(), 1)
+        open(out, "w", encoding="utf-8").write(head + svg[root.end():])
     caption = (m.group(2) or "").strip()
     caption = re.sub(r"([\[\]])", r"\\\1", caption)
     return "\n![%s](figures/fig-%02d.svg)\n" % (caption, n)
@@ -313,6 +322,7 @@ pandoc "$PANDOC_INPUT" \
   --to epub3 \
   --metadata-file="$META_YAML" \
   --resource-path="${WS}" \
+  --lua-filter="${SCRIPT_DIR}/korean_fixes.lua" \
   ${COVER_ARG[@]+"${COVER_ARG[@]}"} \
   ${CSS_ARG[@]+"${CSS_ARG[@]}"} \
   --toc --toc-depth=2 \
@@ -410,6 +420,13 @@ PYALT
     COVER_ALT_NOTE="skipped — post-process failed (see ${WS}/.coveralt_err), build unaffected"
     echo "warning: cover alt-text injection failed — build unaffected" >&2
   fi
+fi
+
+# Some pandoc versions name plain SVGs *.svgz, which readers may fail to open.
+# Runs with or without a cover. Failure leaves the EPUB as built.
+if [[ -f "$OUTPUT" ]]; then
+  python3 "${SCRIPT_DIR}/fix_svg_names.py" "$OUTPUT" >/dev/null \
+    || echo "warning: SVG rename failed — build unaffected" >&2
 fi
 
 # Page numbers (v2.2.0, OPTIONAL, fully graceful). A reflowable EPUB has no

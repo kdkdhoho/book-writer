@@ -50,9 +50,10 @@ pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 /* pandoc 하이라이트가 장 머리 <style>에 넣는 `pre > code.sourceCode { white-space: pre }`
    등은 위 규칙보다 구체성이 높아 줄바꿈을 막는다 — 더 구체적인 선택자로 덮는다.
    span에 display:block을 주면 pandoc이 span 사이에 둔 줄바꿈 문자 때문에 빈 줄이 끼므로 주지 않는다.
+   text-indent는 inline span에 듣지 않으므로 inline-block을 준다.
    text-indent/padding-left는 접힌 둘째 줄을 들여 써서 원래 줄과 구분한다. */
 div.sourceCode pre > code.sourceCode { white-space: pre-wrap; overflow-wrap: anywhere; }
-div.sourceCode pre > code.sourceCode > span { max-width: 100%; text-indent: -2em; padding-left: 2em; box-sizing: border-box; }
+div.sourceCode pre > code.sourceCode > span { display: inline-block; max-width: 100%; text-indent: -2em; padding-left: 2em; box-sizing: border-box; }
 body div.sourceCode { overflow: visible; }
 code, pre { font-family: 'SFMono-Regular',Consolas,'D2Coding','Noto Sans Mono CJK KR',monospace; }
 /* 코드 속 주석도 책 언어의 글자로 — 한국어 고정폭 글꼴 대신 그 언어의 것을 쓴다 */
@@ -60,6 +61,8 @@ code, pre { font-family: 'SFMono-Regular',Consolas,'D2Coding','Noto Sans Mono CJ
 :lang(en) code, :lang(en) pre { font-family: 'SFMono-Regular',Consolas,Menlo,'Liberation Mono',monospace; }
 
 figure { text-align: center; margin: 1.2em 0; }
+/* 그림은 원래 크기로 두되 화면 폭과 한 화면 높이를 넘지 않게 줄인다 — 세로로 긴 도식이 쪽 경계에서 잘리는 것을 막는다 */
+figure img { max-width: 100%; max-height: 85vh; width: auto; height: auto; }
 figcaption { font-size: 0.9em; color: #555; }
 
 /* 다크 모드 대응 — 라이트-온-다크 가독 대비 */
